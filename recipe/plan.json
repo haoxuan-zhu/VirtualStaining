@@ -1,0 +1,145 @@
+{
+  "schema_version": 6,
+  "stage": "semifinal_full_single_image_v3_1025",
+  "seed": 2026,
+  "checkpoint_sha256": "71c283e48626f1e806066a6bf1a74c5f168280d035de21f8d392ed276f60d4cd",
+  "model": {
+    "type": "convnextv2_tiny_single_image_marker_conditioned_support_intensity",
+    "encoder": "convnextv2_tiny",
+    "stochastic_depth_prob": 0.2,
+    "attention_channels": 256,
+    "attention_heads": 8,
+    "coarse_size": 32,
+    "marker_count": 4,
+    "support_threshold": 0.25,
+    "support_output_bias": -1.7,
+    "background_output_bias": 0.44,
+    "input_conversion": "pil_l_uint8",
+    "restoration_decoder": {
+      "kind": "hybrid_local_restoration_v1",
+      "channels": [
+        256,
+        128,
+        64
+      ],
+      "blocks": [
+        2,
+        2,
+        2
+      ],
+      "heads": [
+        4,
+        4,
+        4
+      ],
+      "expansion": 2,
+      "activation_checkpointing": true,
+      "local_kernel": 3,
+      "local_groups": 8,
+      "fusion": "pixel_channel_sigmoid"
+    },
+    "input_normalization": {
+      "source": "theoretical_uint8_range",
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "manifest_sha256": "825469f76443e45d1c079423847fb150cfa38deae9ad49b105dd91e0a735c969",
+  "selection_report_sha256": null,
+  "markers": {
+    "colon": [
+      "CD68"
+    ],
+    "liver": [
+      "CD45RO"
+    ],
+    "stomach": [
+      "CD68"
+    ]
+  },
+  "output": {
+    "format": "png",
+    "suffix": "_fake",
+    "jpeg_quality": 97
+  },
+  "code_sha256": "20a6637ffd09f2372ebbf315af1acb59d3636b06506cded7adc639c462c02e91",
+  "training_source_audit": {
+    "archive_sha256": "69d708ec612ba549cb8a2a7f6e9bb1e95fde6a16564cc6bf2b8b0235a1378d76",
+    "training_code_sha256": "690e4a9cf4277601d5ae81472a26179fa622f2f2aab5ed03070a4ea66dd10dbf",
+    "execution_code_sha256": "20a6637ffd09f2372ebbf315af1acb59d3636b06506cded7adc639c462c02e91",
+    "changed_files": [
+      "semifinal/cli.py",
+      "semifinal/inference.py",
+      "semifinal/plans.py"
+    ],
+    "unchanged_files": 33,
+    "unchanged_inference_functions": [
+      "predict",
+      "predict_one"
+    ]
+  },
+  "candidate_policy": "user_requested_retained_ema_no_validation",
+  "refit_completion": {
+    "policy": "predeclared_final_epoch_ema_no_validation",
+    "authorization": "user_20261031_full_from_public",
+    "epoch": 68,
+    "schedule_epochs": 192,
+    "kind": "ema",
+    "optimizer_steps": 88060,
+    "steps_per_epoch": 1295,
+    "train_samples": 10356,
+    "validation": null,
+    "former_validation_used_for_training": true,
+    "test_used": false,
+    "checkpoint_sha256": "8f6ff96bd71664debeec38d22e0b960c85df1484f383e285bcc71d7cd7c89b0e",
+    "configuration_sha256": "6ae2b197e4a8e6d9e6c352655bc314bd7f7489de7c4cca4b4fe297796f01e934",
+    "training_code_sha256": "690e4a9cf4277601d5ae81472a26179fa622f2f2aab5ed03070a4ea66dd10dbf",
+    "train_manifest_sha256": "3668350ea89e8b0f9421ee3a1ff24c386f8a14bd86568b0867f0aa4058e245e3",
+    "development_train_sha256": "8fd16e4632272a849802c05562ec95d4f41950d11441608cb07b133149171fff",
+    "development_val_sha256": "b3bdcccb37ce47c870b71f5d8376d7e46a49375382b692aae202ecd1fb112be3",
+    "completion_sha256": "2de72b310543b79a887fdacbc791b152ee1b4fdb7ef48230c30f418688ba66c8",
+    "epoch_evidence_sha256": "cb68037e2c28bbcfcf3848ce268640a0a8974a357a3c43fb55b561486041eed4",
+    "markers": {
+      "colon": [
+        "CD68"
+      ],
+      "liver": [
+        "CD45RO"
+      ],
+      "stomach": [
+        "CD68"
+      ]
+    },
+    "output": {
+      "format": "png",
+      "suffix": "_fake",
+      "jpeg_quality": 97
+    }
+  },
+  "refit_completion_sha256": "610759ec0f30db2b41c8b906b9524ae32647399191f23b5af4257691c832f210",
+  "retained_checkpoint": {
+    "epoch": 52,
+    "kind": "ema",
+    "optimizer_steps": 67340,
+    "checkpoint_sha256": "71c283e48626f1e806066a6bf1a74c5f168280d035de21f8d392ed276f60d4cd",
+    "receipt_sha256": "3b28611a1bf6935ee6994ebc9f5f772d961db3a0f4624d213f11fccab066fb05",
+    "retention_plan_sha256": "23a683627586f06679da9c6f41d85e32273ad3bea3e2ee3d9d8c2d4488ffacbe",
+    "retained_epochs": [
+      52,
+      56,
+      64,
+      68
+    ],
+    "authorization": "User 2026-10-31 explicitly requested all three remaining retained full-data EMAs: e52/e56/e64. No independent validation, no ranking or selection using Test results; manual platform upload.",
+    "validation": null,
+    "test_used_for_selection": false
+  }
+}
