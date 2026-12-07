@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+work/
+weights/
+results/
+training/outputs/
+*.pt
+*.pth
+*.zip
+*.tar.gz

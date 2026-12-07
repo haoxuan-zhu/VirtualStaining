@@ -1,0 +1,5 @@
+numpy==2.3.2
+Pillow==11.0.0
+scipy==1.17.1
+scikit-image==0.26.0
+PyYAML==6.0.2

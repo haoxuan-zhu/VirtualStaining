@@ -1,0 +1,18 @@
+{
+  "os": "Linux x86_64",
+  "python": "3.11.13",
+  "torch": "2.8.0+cu128",
+  "torchvision": "0.23.0+cu128",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "gpu_count": 1,
+  "driver": "580.119.02",
+  "numpy": "2.3.2",
+  "Pillow": "11.0.0",
+  "scipy": "1.17.1",
+  "scikit-image": "0.26.0",
+  "PyYAML": "6.0.2",
+  "source": "Independently verified training and inference environment",
+  "omp_num_threads": 2,
+  "mkl_num_threads": 2
+}
