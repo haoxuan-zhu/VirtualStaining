@@ -1,0 +1,173 @@
+{
+  "schema_version": 3,
+  "seed": 2026,
+  "model": {
+    "type": "convnextv2_tiny_single_image_marker_conditioned_support_intensity",
+    "encoder": "convnextv2_tiny",
+    "stochastic_depth_prob": 0.2,
+    "attention_channels": 256,
+    "attention_heads": 8,
+    "coarse_size": 32,
+    "marker_count": 4,
+    "support_threshold": 0.25,
+    "support_output_bias": -1.7,
+    "background_output_bias": 0.44,
+    "input_conversion": "pil_l_uint8",
+    "restoration_decoder": {
+      "kind": "hybrid_local_restoration_v1",
+      "channels": [
+        256,
+        128,
+        64
+      ],
+      "blocks": [
+        2,
+        2,
+        2
+      ],
+      "heads": [
+        4,
+        4,
+        4
+      ],
+      "expansion": 2,
+      "activation_checkpointing": true,
+      "local_kernel": 3,
+      "local_groups": 8,
+      "fusion": "pixel_channel_sigmoid"
+    },
+    "input_normalization": {
+      "source": "theoretical_uint8_range",
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "output": {
+    "format": "png",
+    "suffix": "_fake",
+    "jpeg_quality": 97
+  },
+  "initialization": {
+    "kind": "public_encoder",
+    "path": "../../outputs/pretrained/convnextv2_tiny_22k_224_ema.pt",
+    "sha256": "853d431aa9363f1b058e3c343d4bf2fca5fe2a4196621c381ddbcd4828290a96",
+    "source": "https://dl.fbaipublicfiles.com/convnext/convnextv2/im22k/convnextv2_tiny_22k_224_ema.pt",
+    "version": "Meta ConvNeXt V2-Tiny FCMAE ImageNet-22K fine-tuned EMA 224 (2023)",
+    "published_before_submission_opening": true
+  },
+  "data": {
+    "markers": [
+      "CD45RO",
+      "CD68"
+    ],
+    "paired_d4": true,
+    "drop_last": false,
+    "source_gamma": {
+      "probability": 0.25,
+      "range": [
+        0.9,
+        1.1
+      ]
+    },
+    "paired_random_crop": {
+      "probability": 0.5,
+      "minimum_scale": 0.75
+    },
+    "organ_loss_weights": {
+      "colon": 0.1,
+      "liver": 0.2,
+      "stomach": 0.7
+    }
+  },
+  "loader": {
+    "num_workers": 0,
+    "preload": true,
+    "pin_memory": true
+  },
+  "optimizer": {
+    "learning_rate": 0.0002,
+    "minimum_learning_rate": 2e-06,
+    "weight_decay": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "parameter_lr_multipliers": {
+      "stem": 0.16807,
+      "layer1": 0.2401,
+      "layer2": 0.343,
+      "layer3": 0.49,
+      "layer4": 0.7
+    },
+    "warmup_epochs": 1,
+    "warmup_start_factor": 0.1
+  },
+  "training": {
+    "bf16": true,
+    "ema_decay": 0.996005996001,
+    "gradient_clip_norm": 1.0,
+    "validation_every": null,
+    "retain_epochs": []
+  },
+  "phases": {
+    "direct": {
+      "schedule_epochs": 192,
+      "stop_after_epoch": 68,
+      "batch_size": 8,
+      "accumulation": 1,
+      "markers": [
+        "CD45RO",
+        "CD68"
+      ],
+      "loss": {
+        "coarse_auxiliary_weight": 0.03,
+        "support_intensity_decomposition_weight": 0.001,
+        "marker_weights": {
+          "CD45RO": 1,
+          "CD68": 1
+        },
+        "score_objective": {
+          "name": "clipped_ssim_psnr50",
+          "scale": 0.08571428571428572
+        }
+      }
+    }
+  },
+  "validation": null,
+  "runtime": {
+    "compile_train": true,
+    "validation_workers": 8,
+    "foreach_ema": true
+  },
+  "full_refit": {
+    "authorization": "user_20261031_full_from_public",
+    "development_train_sha256": "8fd16e4632272a849802c05562ec95d4f41950d11441608cb07b133149171fff",
+    "development_val_sha256": "b3bdcccb37ce47c870b71f5d8376d7e46a49375382b692aae202ecd1fb112be3",
+    "development_train_samples": 8180,
+    "development_val_samples": 2176,
+    "total_samples": 10356,
+    "fixed_markers": {
+      "colon": [
+        "CD68"
+      ],
+      "liver": [
+        "CD45RO"
+      ],
+      "stomach": [
+        "CD68"
+      ]
+    },
+    "export_epoch": 68,
+    "export_kind": "ema",
+    "learning_rate_schedule": "optimizer_step_smooth_cosine_v1"
+  }
+}
